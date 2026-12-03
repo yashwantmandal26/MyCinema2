@@ -1,0 +1,121 @@
+:root {
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-exit: cubic-bezier(0.4, 0, 0.7, 1);
+  --motion-quick: 150ms;
+  --motion-panel: 260ms;
+}
+
+@keyframes surface-appear {
+  from { opacity: 0; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes content-appear {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+.surface-enter {
+  animation: surface-appear var(--motion-panel) var(--motion-ease);
+}
+
+.detail-enter {
+  animation: content-appear var(--motion-panel) var(--motion-ease);
+}
+
+.player-menu-popup {
+  animation: surface-appear 190ms var(--motion-ease);
+}
+
+.app-sidebar-motion {
+  transition: width var(--motion-panel) var(--motion-ease);
+}
+
+.player-control-bar {
+  translate: 0 8px;
+  visibility: hidden;
+  transition: opacity var(--motion-quick) var(--motion-exit),
+              translate var(--motion-quick) var(--motion-exit),
+              visibility 0s var(--motion-quick);
+}
+
+.player-control-bar[data-open="true"] {
+  translate: 0 0;
+  visibility: visible;
+  transition: opacity var(--motion-panel) var(--motion-ease),
+              translate var(--motion-panel) var(--motion-ease);
+}
+
+.player-header {
+  transition: opacity var(--motion-panel) var(--motion-ease);
+}
+
+.player-header[aria-hidden="true"] {
+  visibility: hidden;
+  transition: opacity var(--motion-quick) var(--motion-exit),
+              visibility 0s var(--motion-quick);
+}
+
+.player-cursor-hidden,
+.player-cursor-hidden * {
+  cursor: none !important;
+}
+
+.player-side-panel {
+  visibility: hidden;
+  transition: transform var(--motion-panel) var(--motion-exit),
+              visibility 0s var(--motion-panel);
+}
+
+.player-side-panel[data-open="true"] {
+  visibility: visible;
+  transition: transform var(--motion-panel) var(--motion-ease);
+}
+
+.hero-backdrop-motion {
+  transition: opacity 360ms ease-out, transform 520ms var(--motion-ease);
+}
+
+.hero-backdrop-outgoing {
+  transition-delay: 300ms, 0ms;
+}
+
+.poster-motion {
+  transition: transform var(--motion-panel) var(--motion-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-quick: 0ms;
+    --motion-panel: 0ms;
+  }
+
+  .surface-enter,
+  .detail-enter,
+  .player-menu-popup,
+  .animate-halo-breath {
+    animation: none;
+  }
+
+  .hero-backdrop-motion,
+  .poster-motion,
+  .poster-motion img,
+  .poster-motion .poster-overlay {
+    transition: none;
+  }
+
+  .player-control-bar,
+  .poster-motion,
+  .poster-motion img,
+  .hero-backdrop-motion {
+    translate: none;
+    transform: none;
+  }
+}
+.playback-progress-fill {
+  scale: var(--live-playback-progress, var(--playback-progress, 0)) 1;
+}
+
+.playback-progress-thumb {
+  left: calc(var(--live-playback-progress, var(--playback-progress, 0)) * 100%);
+}
